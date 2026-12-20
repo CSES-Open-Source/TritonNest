@@ -10,7 +10,8 @@ export function notFound(req, _res, next) {
 }
 
 export function errorHandler(err, _req, res, _next) {
-  const status = err.status ?? (err.name === 'ValidationError' ? 400 : 500);
+  const status = err.status ?? (['ValidationError', 'CastError'].includes(err.name) ? 400 : 500);
   if (status >= 500) console.error(err);
-  res.status(status).json({ error: status >= 500 ? 'Internal server error' : err.message });
+  const message = err.name === 'CastError' ? `Invalid value for ${err.path}` : err.message;
+  res.status(status).json({ error: status >= 500 ? 'Internal server error' : message });
 }
