@@ -6,7 +6,7 @@ import { HttpError } from './error.js';
 export async function verifyIdToken(token) {
   const decoded = await getAdminAuth().verifyIdToken(token);
   const email = decoded.email?.toLowerCase() ?? '';
-  if (!email.endsWith(`@${env.allowedEmailDomain}`) || decoded.email_verified === false) {
+  if (!email.endsWith(`@${env.allowedEmailDomain}`) || !decoded.email_verified) {
     throw new HttpError(403, `A verified @${env.allowedEmailDomain} account is required`);
   }
   return { uid: decoded.uid, email, name: decoded.name };

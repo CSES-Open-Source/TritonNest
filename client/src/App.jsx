@@ -8,6 +8,7 @@ import ListingsPage from './features/listings/ListingsPage.jsx';
 import MessagesPage from './features/messaging/MessagesPage.jsx';
 import MatchingPage from './features/matching/MatchingPage.jsx';
 import ProfilePage from './features/auth/ProfilePage.jsx';
+import OnboardingPage from './features/auth/OnboardingPage';
 
 export default function App() {
   return (
@@ -20,6 +21,7 @@ export default function App() {
           <Route path="messages" element={<MessagesPage />} />
           <Route path="matches" element={<MatchingPage />} />
           <Route path="profile" element={<ProfilePage />} />
+          <Route path="onboarding" element={<OnboardingPage />} />
         </Route>
         <Route path="*" element={<NotFound />} />
       </Route>
